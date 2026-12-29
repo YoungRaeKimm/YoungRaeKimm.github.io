@@ -2,1045 +2,503 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Youngrae Kim</title>
-  <meta name="description" content="Ph.D. student at USC working on video generation, world models, and 3D visual perception.">
-  <meta name="keywords" content="Youngrae Kim, USC, computer vision, video generation, world models, novel view synthesis">
-
+  <meta name="description" content="Youngrae Kim is a Ph.D. student at USC and a Student Researcher at Google, working on video generation, world models, 3D vision, and multimodal video understanding.">
+  <meta name="keywords" content="Youngrae Kim, USC, Google, computer vision, video generation, world models, 3D vision, video understanding">
+  <meta property="og:title" content="Youngrae Kim">
+  <meta property="og:description" content="Video generation, world models, 3D vision, and multimodal video understanding.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://youngraekimm.github.io/">
+  <meta property="og:image" content="https://youngraekimm.github.io/assets/img/avatar.png">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..750&display=swap" rel="stylesheet">
 
   <style>
-    /* ── Reset & Base ─────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+    /* ── Colors ── change --hi to restyle the highlighted papers */
     :root {
-      --bg:       #ffffff;
-      --surface:  #f6f6f4;
-      --border:   #e4e4e0;
-      --text:     #111111;
-      --muted:    #6b7280;
-      --accent:   #1d4ed8;
-      --accent-h: #1e3a8a;
-      --radius:   10px;
-      --font:     'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      --badge-eccv:    #1d4ed8;
-      --badge-wacv:    #0891b2;
-      --badge-cvpr:    #7c3aed;
-      --badge-icml:    #065f46;
-      --badge-iccad:   #0f766e;
-      --badge-emnlp:   #0369a1;
-      --badge-neurips: #6d28d9;
-      --badge-pre:     #374151;
-      --badge-oral:    #b45309;
-      --badge-journal: #57534e;
+      color-scheme: light dark;
+      --bg:     light-dark(#ffffff, #16181c);
+      --ink:    light-dark(#1f2328, #e6e8eb);
+      --soft:   light-dark(#5b626c, #a3aab4);
+      --line:   light-dark(#d9dce1, #343941);
+      --fill:   light-dark(#f4f5f7, #20242a);
+      --link:   light-dark(#1d5a9e, #8dbbee);
+      --hi:     light-dark(#fdf6da, #2b2718);
+      --oral:   light-dark(#b3171f, #c4303a);
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg:      #0d0d0d;
-        --surface: #181818;
-        --border:  #2a2a2a;
-        --text:    #e8e8e8;
-        --muted:   #9ca3af;
-        --accent:  #60a5fa;
-        --accent-h: #93c5fd;
-      }
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 20px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Geist, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    b, strong { font-weight: 600; }
+    img, video { display: block; max-width: 100%; }
+    a { color: var(--link); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-color: currentColor; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+    .page { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 56px; max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+    .side { position: sticky; top: 48px; align-self: start; margin-top: 48px; }
+    [hidden] { display: none !important; }
+
+    /* ── Intro ── */
+    .intro { padding: 48px 0 44px; }
+    h1 { font-size: 46px; line-height: 1.08; font-weight: 680; letter-spacing: -.038em; }
+    .bio a:not(.usc) { white-space: nowrap; }
+    .bio { margin-top: 16px; line-height: 1.62; text-wrap: pretty; }
+    .portrait { width: 140px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; border-radius: 28px; background: #f4f4f2; }
+    .side ul { margin-top: 12px; font-size: 15px; line-height: 1.75; }
+    .side li span { color: var(--soft); }
+    .usc { color: light-dark(#9e1b32, #f27a8a); font-weight: 650; }
+    /* the Google word, letter by letter */
+    .g { font-weight: 600; }
+    .g i { font-style: normal; }
+    .g i:nth-child(1), .g i:nth-child(4) { color: #4285f4; }
+    .g i:nth-child(2), .g i:nth-child(6) { color: #ea4335; }
+    .g i:nth-child(3) { color: #fbbc05; }
+    .g i:nth-child(5) { color: #34a853; }
+
+    /* ── Section headings ── */
+    .sec { padding-bottom: 46px; }
+    h2 { font-size: 24px; line-height: 1.25; font-weight: 650; letter-spacing: -.025em; }
+    .sec h2 { padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+
+    /* ── Research interests ── */
+    #research { margin-top: 28px; }
+    #research h2 { font-size: 19px; letter-spacing: -.018em; }
+    .interests { margin-top: 8px; padding-left: 19px; list-style: disc; }
+    .interests li::marker { color: var(--soft); }
+    .interests li + li { margin-top: 12px; }
+    .interests .tags { margin-top: 5px; }
+
+    /* ── Hashtags ── */
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13.5px; }
+    .tags button, .filter button { padding: 1px 10px; border: 1px solid color-mix(in srgb, var(--soft) 45%, transparent); border-radius: 99px; line-height: 21px; color: var(--soft); }
+    .tags button:hover, .filter button:hover { border-color: var(--link); color: var(--link); }
+    .tags button.on, .filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+    /* ── Experience ── */
+    .exp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 18px; }
+    .exp li { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 16px; align-items: center; }
+    .exp img { width: 80px; height: auto; }
+    @media (prefers-color-scheme: dark) { .exp img:not([src*="google"]) { filter: invert(1) hue-rotate(180deg) saturate(1.5); mix-blend-mode: screen; } }
+    .exp b { display: block; line-height: 1.35; }
+    .exp span { display: block; color: var(--soft); font-size: 15px; line-height: 1.42; }
+
+    /* ── News ── */
+    .newsbox { position: relative; border-bottom: 1px solid var(--line); }
+    .news { max-height: 232px; overflow-y: auto; padding: 10px 16px 10px 0; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--soft) 60%, transparent) transparent; }
+    .newsbox::after { content: ""; position: absolute; left: 0; right: 14px; bottom: 0; height: 30px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; transition: opacity .2s; }
+    .newsbox.end::after { opacity: 0; }
+    .news li { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 4px 0; }
+    .news time { color: var(--soft); font-variant-numeric: tabular-nums; }
+
+    /* ── Publications ── */
+    .filter { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; font-size: 14.5px; }
+    .filter button { padding: 3px 13px; color: var(--ink); }
+    .filter small { font-size: 12.5px; opacity: .65; }
+    .key { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-top: 8px; font-size: 14px; color: var(--soft); }
+    .key i { display: inline-block; width: 20px; height: 13px; background: var(--hi); border: 1px solid color-mix(in srgb, var(--soft) 40%, transparent); margin-right: 7px; vertical-align: -1px; }
+
+    .year h3 { font-size: 17px; line-height: 1.3; font-weight: 630; padding: 26px 0 6px; font-variant-numeric: lining-nums; }
+    .pub { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; align-items: center; padding: 14px; margin: 0 -14px; border-radius: 4px; }
+    .pub + .pub { margin-top: 4px; }
+    .pub.hi { background: var(--hi); }
+    .thumb { border-radius: 3px; overflow: hidden; background: #fff; aspect-ratio: 16 / 9; outline: 1px solid var(--line); }
+    .thumb img, .thumb video { width: 100%; height: 100%; }
+    .thumb video { object-fit: cover; }
+    .thumb img { object-fit: contain; padding: 7px; }
+    .pub h4 { font-size: 17.5px; line-height: 1.34; font-weight: 620; letter-spacing: -.013em; text-wrap: pretty; }
+    .pub h4 a:not(:hover) { text-decoration-color: transparent; }
+    .authors { margin-top: 4px; font-size: 14.5px; line-height: 1.5; }
+    .authors .br { font-weight: 400; }
+    .venue { margin-top: 2px; font-size: 14.5px; line-height: 1.6; }
+    .venue span { color: var(--soft); }
+    .venue .oral { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 3px; background: var(--oral); color: #fff; font-size: 14px; line-height: 23px; font-weight: 680; }
+    .rq { width: fit-content; margin-bottom: 7px; padding: 3px 11px; border-radius: 6px; background: light-dark(#e6eef8, #1f2c3d); font-size: 15px; line-height: 1.45; font-weight: 550; }
+    .rq b { margin-right: 4px; color: var(--link); font-weight: 700; }
+    .links { display: flex; flex-wrap: wrap; gap: 0 13px; margin-top: 5px; font-size: 14.5px; }
+    .pub .tags { margin-top: 8px; }
+    .pub.hi .tags button:not(.on):not(:hover), .pub.hi .venue span:not(.oral) { color: light-dark(#5a5a4c, #b3ae9c); }
+    .pub.hi .rq { background: light-dark(#ffffff, #3d3722); }
+    .soon .thumb { display: grid; place-items: center; aspect-ratio: 16 / 5; background: var(--fill); color: var(--soft); }
+
+    /* ── Talks and reviewing ── */
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 52px; }
+    .rows { margin-top: 10px; }
+    .rows li { display: grid; grid-template-columns: 1fr auto; gap: 0 20px; padding: 4px 0; line-height: 1.45; }
+    .rows .when { color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .rows .sub { color: var(--soft); font-size: 15px; grid-column: 1 / -1; }
+
+    footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0 32px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14.5px; }
+    footer img { height: 72px; }
+
+    @media (max-width: 1120px) {
+      .page { gap: 40px; }
+      .pub { grid-template-columns: 220px minmax(0, 1fr); gap: 20px; }
+      .exp li { grid-template-columns: 1fr; gap: 8px; }
     }
-
-    html { scroll-behavior: smooth; overflow-x: hidden; }
-
-    body {
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14.5px;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-      overflow-wrap: break-word;
+    @media (max-width: 920px) {
+      .page { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .side { position: static; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 28px; }
+      .portrait { width: 104px; border-radius: 22px; }
+      .side ul { margin: 0; }
+      .side a { display: inline-block; padding: 2px 0; }
+      .intro { padding: 24px 0 38px; }
+      .pub { align-items: start; }
     }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { color: var(--accent-h); }
-    strong { font-weight: 600; }
-
-    /* ── Page Layout ──────────────────────────────── */
-    .page {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 40px;
-      display: grid;
-      grid-template-columns: 230px 1fr;
-      gap: 64px;
-      align-items: start;
+    @media (max-width: 640px) {
+      .page { padding: 0 20px; }
+      h1 { font-size: 40px; }
+      .exp, .two { grid-template-columns: 1fr; }
+      .exp { gap: 16px; }
+      .exp li { grid-template-columns: 80px minmax(0, 1fr); gap: 16px; }
+      .sec { padding-bottom: 38px; }
+      .news { max-height: 280px; }
+      .news li { grid-template-columns: 1fr; gap: 0; padding: 5px 0; }
+      .news time { font-size: 14.5px; line-height: 1.3; }
+      .pub { grid-template-columns: 1fr; gap: 12px; padding: 12px; margin: 0 -12px; }
+      .pub + .pub { margin-top: 14px; }
+      .filter button, .tags button { padding-top: 4px; padding-bottom: 4px; }
+      .links a { padding: 4px 0; }
     }
-
-    @media (max-width: 740px) {
-      .page { grid-template-columns: 1fr; gap: 0; padding: 0 18px; }
-    }
-
-    /* ── Sidebar ──────────────────────────────────── */
-    .sidebar {
-      position: sticky;
-      top: 44px;
-      padding: 48px 0 48px;
-      text-align: center;
-    }
-
-    @media (max-width: 740px) {
-      .sidebar { position: static; padding: 36px 0 28px; }
-    }
-
-    .avatar {
-      width: 148px;
-      height: 188px;
-      border-radius: 12px;
-      object-fit: cover;
-      object-position: center top;
-      border: 2px solid var(--border);
-      margin-bottom: 18px;
-      display: block;
-      margin-inline: auto;
-    }
-
-    .sidebar-name {
-      font-size: 1.1rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin-bottom: 5px;
-    }
-
-    .sidebar-role {
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 16px;
-    }
-
-    .sidebar-links {
-      display: flex;
-      justify-content: center;
-      gap: 13px;
-      margin-bottom: 16px;
-    }
-
-    .sidebar-links a {
-      color: var(--muted);
-      font-size: 1.05rem;
-      transition: color 0.15s;
-    }
-    .sidebar-links a:hover { color: var(--accent); }
-
-    .sidebar-email {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    /* ── Main ─────────────────────────────────────── */
-    .main { padding: 48px 0 64px; min-width: 0; }
-
-    section { margin-bottom: 48px; }
-
-    .section-title {
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      margin-bottom: 18px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    /* ── About ────────────────────────────────────── */
-    #about p { font-size: 0.92rem; line-height: 1.8; color: var(--text); }
-    #about p + p { margin-top: 10px; }
-
-    /* ── Research Interests ───────────────────────── */
-    #interests p { font-size: 0.92rem; line-height: 1.85; }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 14px;
-    }
-
-    .tag {
-      font-size: 0.73rem;
-      font-weight: 500;
-      padding: 3px 10px;
-      border-radius: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    /* ── Experience ───────────────────────────────── */
-    .exp-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .exp-card {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      text-align: left;
-      padding: 18px 20px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      gap: 16px;
-    }
-
-    .exp-card-body { min-width: 0; }
-
-    .org-logo {
-      width: 100px;
-      height: 100px;
-      border-radius: 18px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #fff;
-      position: relative;
-    }
-
-    .org-logo img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 7px;
-      background: #fff;
-      border-radius: 16px;
-      opacity: 0;
-      transition: opacity 0.15s;
-    }
-
-    .logo-google { background: #4285F4; }
-    .logo-usc    { background: #990000; }
-    .logo-usc img { padding: 3px; }
-    .logo-kaist  { background: #E8003D; }
-
-    .exp-card-name {
-      font-size: 0.83rem;
-      font-weight: 600;
-    }
-
-    .exp-card-role {
-      font-size: 0.77rem;
-      color: var(--muted);
-    }
-
-    .exp-card-period {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    /* ── News ─────────────────────────────────────── */
-    .news-scroll {
-      max-height: 300px;
-      overflow-y: auto;
-      padding-right: 6px;
-    }
-    .news-scroll::-webkit-scrollbar { width: 3px; }
-    .news-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-
-    .news-block + .news-block { margin-top: 20px; }
-
-    .news-year {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-    }
-
-    .news-list { list-style: none; }
-
-    .news-list li {
-      display: flex;
-      gap: 10px;
-      padding: 6px 0;
-      font-size: 0.855rem;
-      border-bottom: 1px solid var(--border);
-      align-items: baseline;
-    }
-
-    .news-list li:last-child { border-bottom: none; }
-
-    .news-mo {
-      flex-shrink: 0;
-      width: 38px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      padding-top: 1px;
-    }
-
-    .news-list .method {
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .pill {
-      display: inline-block;
-      font-size: 0.67rem;
-      font-weight: 600;
-      padding: 1px 7px;
-      border-radius: 20px;
-      margin-left: 5px;
-      vertical-align: middle;
-      white-space: nowrap;
-      line-height: 1.6;
-    }
-    .pill-award { background: #fef3c7; color: #92400e; }
-    .pill-talk  { background: #ede9fe; color: #6d28d9; }
-    .pill-oral  { background: #fef3c7; color: #92400e; }
-
-    /* ── Publications ─────────────────────────────── */
-    .pub-filter {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 22px;
-    }
-
-    .filter-btn {
-      padding: 5px 15px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--muted);
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-family: var(--font);
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .filter-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .pub-note {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .pub-list { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
-
-    .pub-item {
-      display: flex;
-      gap: 18px;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .pub-year-label:first-child { border-top: none; padding-top: 6px; }
-
-    /* ── Year divider (publications) ─────────────── */
-    .pub-year-label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 18px 0 6px;
-      border-top: 1px solid var(--border);
-      margin-top: 4px;
-    }
-
-    .pub-thumb {
-      width: 200px;
-      flex-shrink: 0;
-      position: relative;
-    }
-
-    .pub-thumb img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      display: block;
-    }
-
-    .pub-badge {
-      position: absolute;
-      bottom: -1px;
-      left: 0;
-      font-size: 0.6rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 0 0 0 7px;
-      color: #fff;
-      letter-spacing: 0.02em;
-    }
-
-    .b-eccv    { background: var(--badge-eccv); }
-    .b-wacv    { background: var(--badge-wacv); }
-    .b-cvpr    { background: var(--badge-cvpr); }
-    .b-icml    { background: var(--badge-icml); }
-    .b-iccad   { background: var(--badge-iccad); }
-    .b-emnlp   { background: var(--badge-emnlp); }
-    .b-neurips { background: var(--badge-neurips); }
-    .b-pre     { background: var(--badge-pre); }
-    .b-oral    { background: var(--badge-oral); }
-    .b-journal { background: var(--badge-journal); }
-
-    .pub-body { flex: 1; min-width: 0; }
-
-    .pub-title {
-      font-size: 0.875rem;
-      font-weight: 500;
-      line-height: 1.5;
-      margin-bottom: 4px;
-    }
-
-    .pub-title a { color: var(--text); }
-    .pub-title a:hover { color: var(--accent); }
-
-    .pub-authors {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 2px;
-    }
-
-    .pub-venue {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 9px;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .oral-badge {
-      font-size: 0.65rem;
-      font-weight: 600;
-      background: #fef3c7;
-      color: #92400e;
-      padding: 1px 6px;
-      border-radius: 4px;
-    }
-
-    .pub-links { display: flex; flex-wrap: wrap; gap: 5px; }
-
-    .pub-link {
-      font-size: 0.72rem;
-      color: var(--accent);
-      border: 1px solid var(--border);
-      padding: 2px 9px;
-      border-radius: 4px;
-      transition: all 0.12s;
-    }
-
-    .pub-link:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    @media (max-width: 740px) {
-      .exp-grid { grid-template-columns: 1fr; }
-      .pub-item { flex-direction: column; }
-      .pub-thumb { width: 100%; }
-      .section-title { font-size: 1.1rem; }
-    }
-
-    @media (max-width: 500px) {
-      .pub-item { gap: 12px; }
-    }
-
-    /* ── Services ─────────────────────────────────── */
-    .services-cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
-    @media (max-width: 560px) { .services-cols { grid-template-columns: 1fr; } }
-
-    .services-group-title {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      margin-bottom: 9px;
-    }
-
-    .services-list {
-      list-style: none;
-      font-size: 0.85rem;
-      line-height: 1.85;
-    }
-
-    /* ── Teaching ─────────────────────────────────── */
-    .teaching-list { list-style: none; }
-
-    .teaching-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      padding: 7px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.855rem;
-      flex-wrap: wrap;
-    }
-
-    .teaching-list li:last-child { border-bottom: none; }
-    .teaching-term { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
-
-    /* ── Footer ───────────────────────────────────── */
-    .footer {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 12px 28px 32px;
-      border-top: 1px solid var(--border);
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    /* ── Utility ──────────────────────────────────── */
-    .hidden { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
   </style>
 </head>
 <body>
 
 <div class="page">
-
-  <!-- ═══════════ SIDEBAR ═══════════ -->
-  <aside class="sidebar">
-    <img class="avatar" src="./assets/img/avatar.png" alt="Youngrae Kim">
-
-    <div class="sidebar-name">Youngrae Kim</div>
-    <div class="sidebar-role">
-      Ph.D. Student<br>
-      University of Southern California
-    </div>
-
-    <div class="sidebar-links">
-      <a href="https://scholar.google.com/citations?hl=ko&user=cKzTWrIAAAAJ" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-      <a href="./assets/files/CV.pdf" title="CV"><i class="ai ai-cv"></i></a>
-      <a href="https://github.com/YoungRaeKimm" title="GitHub"><i class="fab fa-github"></i></a>
-      <a href="https://www.linkedin.com/in/youngrae-kim-360391187" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-    </div>
-
-    <div class="sidebar-email">youngrae (at) usc.edu</div>
+  <!-- PHOTO AND LINKS: stay on the left while the page scrolls -->
+  <aside class="side">
+    <img class="portrait" src="./assets/img/avatar.webp" alt="Portrait of Youngrae Kim" width="640" height="960">
+    <ul>
+      <li><a href="./assets/files/CV.pdf">CV</a></li>
+      <li><a href="https://scholar.google.com/citations?user=cKzTWrIAAAAJ">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/youngrae-kim-360391187">LinkedIn</a></li>
+      <li><span>youngrae (at) usc.edu</span></li>
+    </ul>
   </aside>
 
-  <!-- ═══════════ MAIN ═══════════ -->
-  <main class="main">
-
-    <!-- ABOUT ─────────────────────── -->
-    <section id="about">
-      <div class="section-title">About</div>
-      <p>
-        I am a third-year Ph.D. student in Computer Engineering at the
-        <a href="https://www.usc.edu/" style="color:#9E1B32; font-weight:700;">University of Southern California (USC)</a>,
-        advised by <a href="https://viterbi.usc.edu/directory/faculty/Kuo/Jay">Prof. C.-C. Jay Kuo</a> and
-        <a href="https://sites.usc.edu/eessc/people/">Prof. Peter Beerel</a>, and a Student Researcher at <strong><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></strong> since Summer 2026.
+<main>
+  <!-- ABOUT -->
+  <section class="intro" id="about">
+    <div>
+      <h1>Youngrae Kim</h1>
+      <p class="bio">
+        I am a third-year Ph.D. student in Computer Engineering at the <a class="usc" href="https://www.usc.edu/">University of Southern California (USC)</a>,
+        advised by <a href="https://mcl.usc.edu/people/cckuo/">Prof. C.-C. Jay Kuo</a> and
+        <a href="https://viterbi.usc.edu/directory/faculty/beerel/peter">Prof. Peter A. Beerel</a>.
+        Since May 2026 I have also been a Student Researcher at <a class="g" href="https://beam.google/"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></a>, hosted by
+        <a href="https://kaza.io/">Srinivas Kaza</a> and <a href="https://roxanneluo.github.io/">Xuan Luo</a>, working on novel view synthesis.
       </p>
-    </section>
 
-    <!-- RESEARCH INTERESTS ─────────── -->
-    <section id="interests">
-      <div class="section-title">Research Interests</div>
-      <p>
-        I work broadly on <strong>video generation</strong>, <strong>world models</strong>, and <strong>3D visual perception</strong>.
-        I am particularly interested in building systems that can synthesize long-form, temporally coherent video
-        grounded in a deep understanding of the 3D world.
-        I am also interested in <strong>video understanding</strong> and <strong>multimodal LLMs</strong>.
-        Currently, I am working on <strong>novel view synthesis</strong> at Google.
-      </p>
-      <div class="tag-list">
-        <span class="tag">Video Generation</span>
-        <span class="tag">World Models</span>
-        <span class="tag">3D Visual Perception</span>
-        <span class="tag">Novel View Synthesis</span>
-        <span class="tag">Video Understanding</span>
-        <span class="tag">Multimodal LLMs</span>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE ─────────────────── -->
-    <section id="experience">
-      <div class="section-title">Experience</div>
-      <div class="exp-grid">
-
-        <div class="exp-card">
-          <div class="org-logo logo-google">
-            <img src="./assets/img/logos/Google logo.png" alt="" onload="this.style.opacity='1'" onerror="this.remove()">G
-          </div>
-          <div class="exp-card-body">
-            <div class="exp-card-name">Google</div>
-            <div class="exp-card-role">Student Researcher</div>
-            <div class="exp-card-period">2026 – Present</div>
-          </div>
-        </div>
-
-        <div class="exp-card">
-          <div class="org-logo logo-usc">
-            <img src="./assets/img/logos/USC logo2.png" alt="" onload="this.style.opacity='1'" onerror="this.remove()">USC
-          </div>
-          <div class="exp-card-body">
-            <div class="exp-card-name">USC</div>
-            <div class="exp-card-role">Ph.D. Student</div>
-            <div class="exp-card-period">2024 – Present</div>
-          </div>
-        </div>
-
-        <div class="exp-card">
-          <div class="org-logo logo-kaist">
-            <img src="./assets/img/logos/kaist_logo.png" alt="" onload="this.style.opacity='1'" onerror="this.remove()">KAIST
-          </div>
-          <div class="exp-card-body">
-            <div class="exp-card-name">KAIST</div>
-            <div class="exp-card-role">M.S. Student</div>
-            <div class="exp-card-period">2022 – 2024</div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- NEWS ───────────────────────── -->
-    <section id="news">
-      <div class="section-title">News</div>
-
-      <div class="news-scroll">
-      <div class="news-block">
-        <div class="news-year">2026</div>
-        <ul class="news-list">
+      <!-- RESEARCH INTERESTS -->
+      <div id="research">
+        <h2>Research interests</h2>
+        <ul class="interests">
           <li>
-            <span class="news-mo">Sep.</span>
-            <span><span class="method">EVIDENT</span> accepted to <strong>NeurIPS 2026</strong>.</span>
+            <strong>Video Generation, World Models, &amp; 3D Vision:</strong> efficient visual memory for temporal and geometric consistency
+            <p class="tags"><button type="button" data-tag="VideoGeneration">#VideoGeneration</button><button type="button" data-tag="LongContext">#LongContext</button></p>
           </li>
           <li>
-            <span class="news-mo">Aug.</span>
-            <span><span class="method">LoRP</span> accepted to <strong>EMNLP 2026</strong>.</span>
-          </li>
-          <li>
-            <span class="news-mo">Jul.</span>
-            <span><span class="method">Perturbation-Aware Training</span> accepted to <strong>ICCAD 2026</strong>.</span>
-          </li>
-          <li>
-            <span class="news-mo">Jun.</span>
-            <span><span class="method">MemRoPE</span> accepted to <strong>ECCV 2026</strong>.</span>
-          </li>
-          <li>
-            <span class="news-mo">May</span>
-            <span><span class="method">EVIDENT</span> preprint on cross-domain video temporal grounding released.</span>
-          </li>
-          <li>
-            <span class="news-mo">May</span>
-            <span>
-              Gave an invited talk <em>"Toward Infinite Video Generation"</em> at eBay.
-              <span class="pill pill-talk">Talk</span>
-            </span>
-          </li>
-          <li>
-            <span class="news-mo">May</span>
-            <span>Joined <strong><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></strong> as a Student Researcher (PhD intern).</span>
-          </li>
-          <li>
-            <span class="news-mo">Apr.</span>
-            <span>Two papers accepted to <strong>ICMLW 2026</strong> (<span class="method">Rethinking Layer Redundancy</span>; <span class="method">Beyond the Mean</span>).</span>
-          </li>
-          <li>
-            <span class="news-mo">Mar.</span>
-            <span><span class="method">SlotVTG</span> accepted to <strong>CVPRW 2026</strong>.</span>
-          </li>
-          <li>
-            <span class="news-mo">Feb.</span>
-            <span>
-              Outstanding Poster Presentation Award at IPIU 2026.
-              <span class="pill pill-award">★ Award</span>
-            </span>
-          </li>
-          <li>
-            <span class="news-mo">Feb.</span>
-            <span><span class="method">MemRoPE</span> preprint on training-free infinite video generation released.</span>
+            <strong>Multimodal Video Understanding:</strong> temporal reasoning and agentic memory for streaming video
+            <p class="tags"><button type="button" data-tag="VideoUnderstanding">#VideoUnderstanding</button><button type="button" data-tag="MultimodalLLM">#MultimodalLLM</button></p>
           </li>
         </ul>
       </div>
+    </div>
+  </section>
 
-      <div class="news-block">
-        <div class="news-year">2025</div>
-        <ul class="news-list">
-          <li>
-            <span class="news-mo">Dec.</span>
-            <span><span class="method">Perturbation-Aware Training</span> preprint released.</span>
-          </li>
-          <li>
-            <span class="news-mo">Oct.</span>
-            <span><span class="method">FATA</span> accepted to <strong>WACV 2025</strong>.</span>
-          </li>
-        </ul>
+  <!-- EXPERIENCE -->
+  <section class="sec" id="experience">
+    <h2>Experience</h2>
+    <ul class="exp">
+      <li><img src="./assets/img/logos/google.webp" alt=""><div><b>Google</b><span>Student Researcher</span><span>May 2026 – Present</span></div></li>
+      <li><img src="./assets/img/logos/USC%20logo2.png" alt=""><div><b>USC</b><span>Research Assistant</span><span>Aug 2024 – Present</span></div></li>
+      <li><img src="./assets/img/logos/kaist_logo.png" alt=""><div><b>KAIST</b><span>Research Assistant</span><span>Feb 2022 – Jul 2024</span></div></li>
+    </ul>
+  </section>
+
+  <!-- NEWS: newest first, in a scrolling box -->
+  <section class="sec" id="news">
+    <h2>News</h2>
+    <div class="newsbox">
+    <ul class="news" id="news-list" tabindex="0" aria-label="News, scrollable list">
+      <li><time datetime="2026-12">Dec 2026</time><span>Gave an invited talk, “From Noise to Pixels: How Image and Video Generation Work”, in EE 669 at <b>USC</b>.</span></li>
+      <li><time datetime="2026-12">Dec 2026</time><span><a href="https://arxiv.org/abs/2612.14514">DipMem</a>, on hour-scale narrative video generation, is on arXiv.</span></li>
+      <li><time datetime="2026-09">Sep 2026</time><span><a href="https://arxiv.org/abs/2605.26104">EVIDENT</a> accepted to <b>NeurIPS 2026</b>.</span></li>
+      <li><time datetime="2026-08">Aug 2026</time><span><a href="https://arxiv.org/abs/2605.27786">LoRP</a> accepted to <b>EMNLP 2026</b>.</span></li>
+      <li><time datetime="2026-07">Jul 2026</time><span>Perturbation-Aware Training accepted to <b>ICCAD 2026</b>.</span></li>
+      <li><time datetime="2026-06">Jun 2026</time><span><a href="https://arxiv.org/abs/2603.12513">MemRoPE</a> accepted to <b>ECCV 2026</b>.</span></li>
+      <li><time datetime="2026-05">May 2026</time><span>Joined <b class="g"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></b> as a Student Researcher.</span></li>
+      <li><time datetime="2026-05">May 2026</time><span>Gave an invited talk, “Toward Infinite Video Generation”, at <b>eBay</b>.</span></li>
+      <li><time datetime="2026-05">May 2026</time><span><a href="https://arxiv.org/abs/2605.26104">EVIDENT</a> preprint released.</span></li>
+      <li><time datetime="2026-04">Apr 2026</time><span>Rethinking Layer Redundancy and <a href="https://openreview.net/attachment?id=4xZMb5uSxD&amp;name=pdf">Beyond the Mean</a> accepted to <b>ICML 2026 workshops</b>.</span></li>
+      <li><time datetime="2026-03">Mar 2026</time><span><a href="https://arxiv.org/abs/2603.25733">SlotVTG</a> accepted to a <b>CVPR 2026 workshop</b>.</span></li>
+      <li><time datetime="2026-02">Feb 2026</time><span>Received the <b>Outstanding Poster Presentation Award</b> at IPIU 2026.</span></li>
+      <li><time datetime="2026-02">Feb 2026</time><span><a href="https://arxiv.org/abs/2603.12513">MemRoPE</a> preprint released.</span></li>
+      <li><time datetime="2025-12">Dec 2025</time><span>Perturbation-Aware Training preprint released.</span></li>
+      <li><time datetime="2024-10">Oct 2024</time><span><a href="https://arxiv.org/abs/2410.14178">FATA</a> accepted to <b>WACV 2025</b>.</span></li>
+      <li><time datetime="2024-08">Aug 2024</time><span>Started my Ph.D. at <b>USC</b>.</span></li>
+      <li><time datetime="2024-08">Aug 2024</time><span><a href="https://arxiv.org/abs/2311.18270">BESTTA</a> accepted to an <b>ECCV 2024 workshop</b>.</span></li>
+      <li><time datetime="2024-07">Jul 2024</time><span><a href="https://arxiv.org/abs/2312.00826">DEVIAS</a> accepted to <b>ECCV 2024</b> as an <b>oral</b> (2.3% acceptance rate).</span></li>
+      <li><time datetime="2024-07">Jul 2024</time><span><a href="https://arxiv.org/abs/2308.14334">MetaWeather</a> accepted to <b>ECCV 2024</b>.</span></li>
+      <li><time datetime="2024-06">Jun 2024</time><span>Received the <b>Outstanding Paper Award</b> at Korea Computer Congress.</span></li>
+    </ul>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS: add class "hi" to an article to highlight it; data-tags drives the filter -->
+  <section class="sec" id="publications">
+      <h2>Publications</h2>
+      <div class="filter" role="group" aria-label="Filter papers by topic">
+        <button type="button" data-tag="" aria-pressed="true">All</button>
+        <button type="button" data-tag="VideoGeneration" aria-pressed="false">#VideoGeneration <small>2</small></button>
+        <button type="button" data-tag="LongContext" aria-pressed="false">#LongContext <small>2</small></button>
+        <button type="button" data-tag="VideoUnderstanding" aria-pressed="false">#VideoUnderstanding <small>3</small></button>
+        <button type="button" data-tag="MultimodalLLM" aria-pressed="false">#MultimodalLLM <small>2</small></button>
+        <button type="button" data-tag="Robustness" aria-pressed="false">#Robustness <small>7</small></button>
+        <button type="button" data-tag="TestTimeAdaptation" aria-pressed="false">#TestTimeAdaptation <small>2</small></button>
+        <button type="button" data-tag="Restoration" aria-pressed="false">#Restoration <small>2</small></button>
+        <button type="button" data-tag="LLM" aria-pressed="false">#LLM <small>3</small></button>
+        <button type="button" data-tag="EfficientAI" aria-pressed="false">#EfficientAI <small>4</small></button>
+        <button type="button" data-tag="Optimization" aria-pressed="false">#Optimization <small>1</small></button>
       </div>
-
-      <div class="news-block">
-        <div class="news-year">2024</div>
-        <ul class="news-list">
-          <li>
-            <span class="news-mo">Aug.</span>
-            <span>Started Ph.D. at <strong>USC</strong>.</span>
-          </li>
-          <li>
-            <span class="news-mo">Aug.</span>
-            <span><span class="method">BESTTA</span> accepted to <strong>ECCVW 2024</strong> (Vision-Centric Autonomous Driving).</span>
-          </li>
-          <li>
-            <span class="news-mo">Jul.</span>
-            <span>
-              <span class="method">DEVIAS</span> accepted to <strong>ECCV 2024</strong> as an Oral presentation (2.3% acceptance rate).
-              <span class="pill pill-oral">★ Oral</span>
-            </span>
-          </li>
-          <li>
-            <span class="news-mo">Jul.</span>
-            <span><span class="method">MetaWeather</span> accepted to <strong>ECCV 2024</strong>.</span>
-          </li>
-          <li>
-            <span class="news-mo">Jun.</span>
-            <span>
-              Best Paper Award at Korea Computer Congress.
-              <span class="pill pill-award">★ Award</span>
-            </span>
-          </li>
-        </ul>
-      </div>
-      </div><!-- /news-scroll -->
-
-    </section>
-
-    <!-- PUBLICATIONS ───────────────── -->
-    <section id="publications">
-      <div class="section-title">Publications</div>
-      <p class="pub-note">* denotes equal contribution</p>
-
-      <div class="pub-filter">
-        <button class="filter-btn active" onclick="filterPubs(this, 'selected')">Selected</button>
-        <button class="filter-btn" onclick="filterPubs(this, 'all')">All</button>
-      </div>
-
-      <div class="pub-list" id="pub-list">
-
-        <!-- ── 2026 ── -->
-        <div class="pub-year-label hidden">2026</div>
-
-        <div class="pub-item" data-cat="selected" data-year="2026" data-type="conference">
-          <div class="pub-thumb">
-            <img src="./assets/img/memrope.png" alt="MemRoPE">
-            <span class="pub-badge b-eccv">ECCV 2026</span>
+      <p class="key"><span><i></i>Highlighted</span><span>* Equal contribution</span></p>
+      <section class="year" aria-label="2026">
+        <h3>2026</h3>
+        <article class="pub soon" data-tags="">
+          <div class="thumb"><span>Coming soon</span></div>
+          <div class="body">
+            <h4>ScoutNVS</h4>
           </div>
-          <div class="pub-body">
-            <div class="pub-title"><a href="https://arxiv.org/abs/2603.12513">MemRoPE: Training-Free Infinite Video Generation via Evolving Memory Tokens</a></div>
-            <div class="pub-authors"><strong>Youngrae Kim*</strong>, Qixin Hu*, C.-C. Jay Kuo, Peter Beerel</div>
-            <div class="pub-venue">European Conference on Computer Vision <strong>(ECCV) 2026</strong></div>
-            <div class="pub-links">
-              <a class="pub-link" href="https://arxiv.org/abs/2603.12513" target="_blank">PDF</a>
-              <a class="pub-link" href="https://github.com/YoungRaeKimm/MemRoPE" target="_blank">Code</a>
-              <a class="pub-link" href="https://memrope.github.io/" target="_blank">Project</a>
-            </div>
+        </article>
+        <article class="pub" data-tags="VideoGeneration LongContext">
+          <div class="thumb"><video class="motion" muted loop playsinline preload="none" poster="./assets/img/thumb/dipmem.webp" src="./assets/video/dipmem.mp4" width="960" height="540" aria-label="Short looping preview of DipMem"></video></div>
+          <div class="body">
+            <p class="rq"><b>Question:</b><span>How can a story bring back a character who left long ago?</span></p>
+            <h4><a href="https://arxiv.org/abs/2612.14514">DipMem: Hour-Scale Narrative Video Generation via Text-Guided Retrieval of Diversity-Preserving Memory</a></h4>
+            <p class="authors"><span class="br">{</span>Qixin Hu*, <strong>Youngrae Kim*</strong><span class="br">}</span>, Hong-En Chen, C.-C. Jay Kuo</p>
+            <p class="venue"><b>Preprint</b> <span>arXiv, December 2026</span></p>
+            <p class="links"><a href="https://arxiv.org/abs/2612.14514">Paper</a></p>
+            <p class="tags"><button type="button" data-tag="VideoGeneration">#VideoGeneration</button><button type="button" data-tag="LongContext">#LongContext</button></p>
           </div>
-        </div>
+        </article>
+        <article class="pub hi" data-tags="VideoUnderstanding MultimodalLLM Robustness">
+          <div class="thumb"><video class="motion" muted loop playsinline preload="none" poster="./assets/img/thumb/evident.webp" src="./assets/video/evident.mp4" width="960" height="540" aria-label="Short looping preview of EVIDENT"></video></div>
+          <div class="body">
+            <p class="rq"><b>Question:</b><span>Why does temporal grounding break when the visual domain shifts?</span></p>
+            <h4><a href="https://arxiv.org/abs/2605.26104">EVIDENT: Routing MLLM Adaptation through Entity-Grounded Visual Evidence for Cross-Domain Video Temporal Grounding</a></h4>
+            <p class="authors"><span class="br">{</span>Geo Ahn*, Jiwook Han*, <strong>Youngrae Kim*</strong><span class="br">}</span>, Joonseok Lee, Jinwoo Choi</p>
+            <p class="venue"><b>NeurIPS 2026</b></p>
+            <p class="links"><a href="https://arxiv.org/abs/2605.26104">Paper</a><a href="https://github.com/KHU-VLL/EVIDENT">Code</a><a href="https://mreraser.github.io/EVIDENT_project_page/">Project</a></p>
+            <p class="tags"><button type="button" data-tag="VideoUnderstanding">#VideoUnderstanding</button><button type="button" data-tag="MultimodalLLM">#MultimodalLLM</button><button type="button" data-tag="Robustness">#Robustness</button></p>
+          </div>
+        </article>
+        <article class="pub" data-tags="LLM EfficientAI">
+          <div class="thumb"><img src="./assets/img/thumb/locality.webp" alt="Figure from Locality-Aware Redundancy Pruning for LLM Depth Compression" loading="lazy"></div>
+          <div class="body">
+            <p class="rq"><b>Question:</b><span>Where does redundancy live across the layers of an LLM?</span></p>
+            <h4><a href="https://arxiv.org/abs/2605.27786">Locality-Aware Redundancy Pruning for LLM Depth Compression</a></h4>
+            <p class="authors"><span class="br">{</span>Vincent-Daniel Yun*, <strong>Youngrae Kim*</strong>, Woosang Lim*<span class="br">}</span>, YoungJin Heo, Minkyu Kim, Sunwoo Lee</p>
+            <p class="venue"><b>EMNLP 2026</b></p>
+            <p class="links"><a href="https://arxiv.org/abs/2605.27786">Paper</a><a href="https://github.com/daniel-eai/LoRP-Locality-Aware-Redundancy-Pruning/">Code</a></p>
+            <p class="tags"><button type="button" data-tag="LLM">#LLM</button><button type="button" data-tag="EfficientAI">#EfficientAI</button></p>
+          </div>
+        </article>
+        <article class="pub" data-tags="EfficientAI Robustness">
+          <div class="thumb"><img src="./assets/img/thumb/perturbation-aware.webp" alt="Figure from Perturbation-Aware Training and Hardware Chopping for Robust Analog Neural Network Accelerators" loading="lazy"></div>
+          <div class="body">
+            <p class="rq"><b>Question:</b><span>Can a network stay accurate on noisy analog hardware?</span></p>
+            <h4>Perturbation-Aware Training and Hardware Chopping for Robust Analog Neural Network Accelerators</h4>
+            <p class="authors"><span class="br">{</span>Maysara Hamada*, <strong>Youngrae Kim*</strong><span class="br">}</span>, Sreetama Sarkar, Chee-An Yu, Jake Hyun, Huixuan Yin, Hsiang-Chun Cheng, Jian Meng, Yifan He, Jae-sun Seo, C.-C. Jay Kuo, Peter A. Beerel, Chen Shuo-Wei</p>
+            <p class="venue"><b>ICCAD 2026</b></p>
+            <p class="tags"><button type="button" data-tag="EfficientAI">#EfficientAI</button><button type="button" data-tag="Robustness">#Robustness</button></p>
+          </div>
+        </article>
+        <article class="pub hi" data-tags="VideoGeneration LongContext">
+          <div class="thumb"><video class="motion" muted loop playsinline preload="none" poster="./assets/img/thumb/memrope.webp" src="./assets/video/memrope.mp4" width="960" height="540" aria-label="Short looping preview of MemRoPE"></video></div>
+          <div class="body">
+            <p class="rq"><b>Question:</b><span>Can a fixed-size memory carry an endless video?</span></p>
+            <h4><a href="https://arxiv.org/abs/2603.12513">MemRoPE: Training-Free Infinite Video Generation via Evolving Memory Tokens</a></h4>
+            <p class="authors"><strong>Youngrae Kim*</strong>, Qixin Hu*, C.-C. Jay Kuo, Peter A. Beerel</p>
+            <p class="venue"><b>ECCV 2026</b></p>
+            <p class="links"><a href="https://arxiv.org/abs/2603.12513">Paper</a><a href="https://github.com/YoungRaeKimm/MemRoPE">Code</a><a href="https://memrope.github.io/">Project</a></p>
+            <p class="tags"><button type="button" data-tag="VideoGeneration">#VideoGeneration</button><button type="button" data-tag="LongContext">#LongContext</button></p>
+          </div>
+        </article>
+        <article class="pub" data-tags="LLM EfficientAI">
+          <div class="thumb"><img src="./assets/img/thumb/rethinking-layer-redundancy.webp" alt="Figure from Rethinking Layer Redundancy in Large Language Models" loading="lazy"></div>
+          <div class="body">
+            <p class="rq"><b>Question:</b><span>What makes a layer safe to prune: the search, or the objective?</span></p>
+            <h4>Rethinking Layer Redundancy in Large Language Models: Calibration Objectives and Search for Depth Pruning</h4>
+            <p class="authors"><span class="br">{</span>Minkyu Kim*, Vincent-Daniel Yun*, <strong>Youngrae Kim*</strong>, YoungJin Heo*, Suin Cho*, Seong-hun Kim*, Woosang Lim*, Gaeul Kwon*<span class="br">}</span></p>
+            <p class="venue"><b>ICML 2026 Workshop</b> <span>Resource-Adaptive Foundation Model Inference</span></p>
+            <p class="tags"><button type="button" data-tag="LLM">#LLM</button><button type="button" data-tag="EfficientAI">#EfficientAI</button></p>
+          </div>
+        </article>
+        <article class="pub" data-tags="LLM">
+          <div class="thumb"><img src="./assets/img/thumb/beyond-the-mean.webp" alt="Figure from Beyond the Mean" loading="lazy"></div>
+          <div class="body">
+            <p class="rq"><b>Question:</b><span>Can simulated survey-takers match people beyond the average?</span></p>
+            <h4><a href="https://openreview.net/attachment?id=4xZMb5uSxD&amp;name=pdf">Beyond the Mean: Three-Axis Fidelity for Aligning LLM-Based Survey Simulators from Small Pilot Data</a></h4>
+            <p class="authors"><span class="br">{</span>Eun Cheol Choi*, <strong>Youngrae Kim*</strong>, Prabhu Pugalenthi*, Hong-En Chen*, Bo-Ruei Huang*<span class="br">}</span></p>
+            <p class="venue"><b>ICML 2026 Workshop</b> <span>Pluralistic Alignment</span></p>
+            <p class="links"><a href="https://openreview.net/attachment?id=4xZMb5uSxD&amp;name=pdf">Paper</a></p>
+            <p class="tags"><button type="button" data-tag="LLM">#LLM</button></p>
+          </div>
+        </article>
+        <article class="pub" data-tags="VideoUnderstanding MultimodalLLM Robustness">
+          <div class="thumb"><video class="motion" muted loop playsinline preload="none" poster="./assets/img/thumb/slotvtg.webp" src="./assets/video/slotvtg.mp4" width="960" height="540" aria-label="Short looping preview of SlotVTG"></video></div>
+          <div class="body">
+            <p class="rq"><b>Question:</b><span>Can object-level slots stop video LLMs from memorizing shortcuts?</span></p>
+            <h4><a href="https://arxiv.org/abs/2603.25733">SlotVTG: Object-Centric Adapter for Generalizable Video Temporal Grounding</a></h4>
+            <p class="authors"><span class="br">{</span>Jiwook Han*, Geo Ahn*, <strong>Youngrae Kim*</strong><span class="br">}</span>, Jinwoo Choi</p>
+            <p class="venue"><b>CVPR 2026 Workshop</b> <span>GRAIL-V</span></p>
+            <p class="links"><a href="https://arxiv.org/abs/2603.25733">Paper</a><a href="https://slotvtg.netlify.app/">Project</a></p>
+            <p class="tags"><button type="button" data-tag="VideoUnderstanding">#VideoUnderstanding</button><button type="button" data-tag="MultimodalLLM">#MultimodalLLM</button><button type="button" data-tag="Robustness">#Robustness</button></p>
+          </div>
+        </article>
+      </section>
+      <section class="year" aria-label="2025">
+        <h3>2025</h3>
+        <article class="pub" data-tags="TestTimeAdaptation Robustness">
+          <div class="thumb"><img src="./assets/img/thumb/fata.webp" alt="Figure from Feature Augmentation based Test-Time Adaptation" loading="lazy"></div>
+          <div class="body">
+            <p class="rq"><b>Question:</b><span>How far can a handful of test samples take adaptation?</span></p>
+            <h4><a href="https://arxiv.org/abs/2410.14178">Feature Augmentation based Test-Time Adaptation</a></h4>
+            <p class="authors"><span class="br">{</span>Yeonggeol Cho*, <strong>Youngrae Kim*</strong><span class="br">}</span>, Junho Yoon, Seunghoon Hong, Dongman Lee</p>
+            <p class="venue"><b>WACV 2025</b></p>
+            <p class="links"><a href="https://arxiv.org/abs/2410.14178">Paper</a></p>
+            <p class="tags"><button type="button" data-tag="TestTimeAdaptation">#TestTimeAdaptation</button><button type="button" data-tag="Robustness">#Robustness</button></p>
+          </div>
+        </article>
+      </section>
+      <section class="year" aria-label="2024">
+        <h3>2024</h3>
+        <article class="pub hi" data-tags="VideoUnderstanding Robustness">
+          <div class="thumb"><video class="motion" muted loop playsinline preload="none" poster="./assets/img/thumb/devias.webp" src="./assets/video/devias.mp4" width="960" height="540" aria-label="Short looping preview of DEVIAS"></video></div>
+          <div class="body">
+            <p class="rq"><b>Question:</b><span>Can one model tell what is happening from where it happens?</span></p>
+            <h4><a href="https://arxiv.org/abs/2312.00826">DEVIAS: Learning Disentangled Video Representations of Action and Scene</a></h4>
+            <p class="authors"><strong>Youngrae Kim*</strong>, Kyungho Bae*, Geo Ahn*, Jinwoo Choi</p>
+            <p class="venue"><b>ECCV 2024</b> <span class="oral">Oral, 2.3% acceptance</span></p>
+            <p class="links"><a href="https://arxiv.org/abs/2312.00826">Paper</a><a href="https://github.com/KHU-VLL/DEVIAS">Code</a><a href="https://khu-vll.github.io/DEVIAS/">Project</a></p>
+            <p class="tags"><button type="button" data-tag="VideoUnderstanding">#VideoUnderstanding</button><button type="button" data-tag="Robustness">#Robustness</button></p>
+          </div>
+        </article>
+        <article class="pub" data-tags="Restoration Robustness">
+          <div class="thumb"><video class="motion" muted loop playsinline preload="none" poster="./assets/img/thumb/metaweather.webp" src="./assets/video/metaweather.mp4" width="960" height="540" aria-label="Short looping preview of MetaWeather"></video></div>
+          <div class="body">
+            <p class="rq"><b>Question:</b><span>Can a few examples teach a model to clear weather it has never seen?</span></p>
+            <h4><a href="https://arxiv.org/abs/2308.14334">MetaWeather: Few-Shot Weather-Degraded Image Restoration</a></h4>
+            <p class="authors"><strong>Youngrae Kim*</strong>, Yeonggeol Cho*, Thanh-Tung Nguyen, Seunghoon Hong, Dongman Lee</p>
+            <p class="venue"><b>ECCV 2024</b></p>
+            <p class="links"><a href="https://arxiv.org/abs/2308.14334">Paper</a><a href="https://github.com/RangeWING/MetaWeather">Code</a><a href="https://rangewing.github.io/MetaWeather/index.html">Project</a></p>
+            <p class="tags"><button type="button" data-tag="Restoration">#Restoration</button><button type="button" data-tag="Robustness">#Robustness</button></p>
+          </div>
+        </article>
+        <article class="pub" data-tags="TestTimeAdaptation Robustness">
+          <div class="thumb"><img src="./assets/img/thumb/testtime.webp" alt="Figure from Beyond Entropy" loading="lazy"></div>
+          <div class="body">
+            <p class="rq"><b>Question:</b><span>Can a model keep up with a changing world, one image at a time?</span></p>
+            <h4><a href="https://arxiv.org/abs/2311.18270">Beyond Entropy: Style Transfer Guided Single Image Continual Test-Time Adaptation</a></h4>
+            <p class="authors"><span class="br">{</span>Yeonggeol Cho*, <strong>Youngrae Kim*</strong><span class="br">}</span>, Dongman Lee</p>
+            <p class="venue"><b>ECCV 2024 Workshop</b> <span>Vision-Centric Autonomous Driving</span></p>
+            <p class="links"><a href="https://arxiv.org/abs/2311.18270">Paper</a></p>
+            <p class="tags"><button type="button" data-tag="TestTimeAdaptation">#TestTimeAdaptation</button><button type="button" data-tag="Robustness">#Robustness</button></p>
+          </div>
+        </article>
+      </section>
+      <section class="year" aria-label="2023">
+        <h3>2023</h3>
+        <article class="pub" data-tags="Restoration EfficientAI">
+          <div class="thumb"><video class="motion" muted loop playsinline preload="none" poster="./assets/img/thumb/ervsr.webp" src="./assets/video/ervsr.mp4" width="960" height="540" aria-label="Short looping preview of Efficient Reference-based Video Super-Resolution (ERVSR)"></video></div>
+          <div class="body">
+            <p class="rq"><b>Question:</b><span>Is one reference image enough to sharpen a whole video?</span></p>
+            <h4><a href="https://openaccess.thecvf.com/content/WACV2023/papers/Kim_Efficient_Reference-Based_Video_Super-Resolution_ERVSR_Single_Reference_Image_Is_All_WACV_2023_paper.pdf">Efficient Reference-based Video Super-Resolution (ERVSR): Single Reference Image Is All You Need</a></h4>
+            <p class="authors"><strong>Youngrae Kim*</strong>, Jinsu Lim*, Hoonhee Cho*, Minji Lee*, Dongman Lee, Kuk-Jin Yoon, Ho-Jin Choi</p>
+            <p class="venue"><b>WACV 2023</b> <span class="oral">Oral</span></p>
+            <p class="links"><a href="https://openaccess.thecvf.com/content/WACV2023/papers/Kim_Efficient_Reference-Based_Video_Super-Resolution_ERVSR_Single_Reference_Image_Is_All_WACV_2023_paper.pdf">Paper</a><a href="https://openaccess.thecvf.com/content/WACV2023/supplemental/Kim_Efficient_Reference-Based_Video_WACV_2023_supplemental.pdf">Supp</a><a href="https://github.com/haewonc/ERVSR">Code</a><a href="https://youtu.be/om2bZls9y2s">Talk</a></p>
+            <p class="tags"><button type="button" data-tag="Restoration">#Restoration</button><button type="button" data-tag="EfficientAI">#EfficientAI</button></p>
+          </div>
+        </article>
+      </section>
+      <section class="year" aria-label="2021">
+        <h3>2021</h3>
+        <article class="pub" data-tags="Optimization">
+          <div class="thumb"><img src="./assets/img/thumb/zone.webp" alt="Figure from Zone-Agnostic Greedy Taxi Dispatch Algorithm Based on Contextual Matching Matrix for Efficient Maximization of Revenue and Profit" loading="lazy"></div>
+          <div class="body">
+            <p class="rq"><b>Question:</b><span>How should taxis be dispatched to earn the most?</span></p>
+            <h4><a href="https://www.mdpi.com/2079-9292/10/21/2653">Zone-Agnostic Greedy Taxi Dispatch Algorithm Based on Contextual Matching Matrix for Efficient Maximization of Revenue and Profit</a></h4>
+            <p class="authors"><strong>Youngrae Kim</strong>, Young Yoon</p>
+            <p class="venue"><b>Electronics 2021</b> <span>Journal</span></p>
+            <p class="links"><a href="https://www.mdpi.com/2079-9292/10/21/2653">Paper</a></p>
+            <p class="tags"><button type="button" data-tag="Optimization">#Optimization</button></p>
+          </div>
+        </article>
+      </section>
+  </section>
 
-        <div class="pub-item" data-cat="selected" data-year="2026" data-type="conference">
-          <div class="pub-thumb">
-            <img src="./assets/img/evident.png" alt="EVIDENT">
-            <span class="pub-badge b-neurips">NeurIPS 2026</span>
-          </div>
-          <div class="pub-body">
-            <div class="pub-title"><a href="https://arxiv.org/abs/2605.26104">EVIDENT: Routing MLLM Adaptation through Entity-Grounded Visual Evidence for Cross-Domain Video Temporal Grounding</a></div>
-            <div class="pub-authors">{Geo Ahn*, Jiwook Han*, <strong>Youngrae Kim*</strong>}, Joonseok Lee, Jinwoo Choi</div>
-            <div class="pub-venue">Neural Information Processing Systems <strong>(NeurIPS) 2026</strong></div>
-            <div class="pub-links">
-              <a class="pub-link" href="https://arxiv.org/abs/2605.26104" target="_blank">PDF</a>
-              <a class="pub-link" href="https://github.com/KHU-VLL/EVIDENT" target="_blank">Code</a>
-              <a class="pub-link" href="https://mreraser.github.io/EVIDENT_project_page/" target="_blank">Project</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="pub-item hidden" data-cat="all" data-year="2026" data-type="conference">
-          <div class="pub-thumb">
-            <img src="./assets/img/locality.png" alt="Locality-Aware Pruning">
-            <span class="pub-badge b-emnlp">EMNLP 2026</span>
-          </div>
-          <div class="pub-body">
-            <div class="pub-title"><a href="https://arxiv.org/pdf/2605.27786">Locality-Aware Redundancy Pruning for LLM Depth Compression</a></div>
-            <div class="pub-authors">{Vincent-Daniel Yun*, <strong>Youngrae Kim*</strong>, Woosang Lim*}, YoungJin Heo, Minkyu Kim, Sunwoo Lee</div>
-            <div class="pub-venue">Empirical Methods in Natural Language Processing <strong>(EMNLP) 2026</strong></div>
-            <div class="pub-links"><a class="pub-link" href="https://arxiv.org/pdf/2605.27786" target="_blank">PDF</a></div>
-          </div>
-        </div>
-
-        <div class="pub-item hidden" data-cat="all" data-year="2026" data-type="conference">
-          <div class="pub-thumb">
-            <img src="./assets/img/perturbation-aware.png" alt="Perturbation-Aware">
-            <span class="pub-badge b-iccad">ICCAD 2026</span>
-          </div>
-          <div class="pub-body">
-            <div class="pub-title">Perturbation-Aware Training and Hardware Chopping for Robust Analog Neural Network Accelerators</div>
-            <div class="pub-authors">{Maysara Hamada*, <strong>Youngrae Kim*</strong>}, Sreetama Sarkar, Chee-An Yu, Jake Hyun, Huixuan Yin, Hsiang-Chun Cheng, Jian Meng, Yifan He, Jae-sun Seo, C.-C. Jay Kuo, Peter Beerel, Chen Shuo-Wei</div>
-            <div class="pub-venue">International Conference on Computer-Aided Design <strong>(ICCAD) 2026</strong></div>
-            <div class="pub-links"></div>
-          </div>
-        </div>
-
-        <div class="pub-item hidden" data-cat="all" data-year="2026" data-type="workshop">
-          <div class="pub-thumb">
-            <img src="./assets/img/slotvtg.png" alt="SlotVTG">
-            <span class="pub-badge b-cvpr">CVPRW 2026</span>
-          </div>
-          <div class="pub-body">
-            <div class="pub-title"><a href="https://arxiv.org/abs/2603.25733">SlotVTG: Object-Centric Adapter for Generalizable Video Temporal Grounding</a></div>
-            <div class="pub-authors">{Jiwook Han*, Geo Ahn*, <strong>Youngrae Kim*</strong>}, Jinwoo Choi</div>
-            <div class="pub-venue">GRAIL-V Workshop at <strong>CVPR 2026</strong></div>
-            <div class="pub-links">
-              <a class="pub-link" href="https://arxiv.org/abs/2603.25733" target="_blank">PDF</a>
-              <a class="pub-link" href="https://slotvtg.netlify.app/" target="_blank">Project</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="pub-item hidden" data-cat="all" data-year="2026" data-type="workshop">
-          <div class="pub-thumb">
-            <img src="./assets/img/rethinking-layer-redundancy.png" alt="Rethinking Layer Redundancy">
-            <span class="pub-badge b-icml">ICMLW 2026</span>
-          </div>
-          <div class="pub-body">
-            <div class="pub-title">Rethinking Layer Redundancy in Large Language Models: Calibration Objectives and Search for Depth Pruning</div>
-            <div class="pub-authors">{Minkyu Kim*, Vincent-Daniel Yun*, <strong>Youngrae Kim*</strong>, YoungJin Heo*, Suin Cho*, Seong-hun Kim*, Woosang Lim*, Gaeul Kwon*}</div>
-            <div class="pub-venue">Resource-Adaptive Foundation Model Inference Workshop at <strong>ICML 2026</strong></div>
-            <div class="pub-links"></div>
-          </div>
-        </div>
-
-        <div class="pub-item hidden" data-cat="all" data-year="2026" data-type="workshop">
-          <div class="pub-thumb">
-            <img src="./assets/img/beyond-the-mean.png" alt="Beyond the Mean">
-            <span class="pub-badge b-icml">ICMLW 2026</span>
-          </div>
-          <div class="pub-body">
-            <div class="pub-title"><a href="https://openreview.net/attachment?id=4xZMb5uSxD&name=pdf">Beyond the Mean: Three-Axis Fidelity for Aligning LLM-Based Survey Simulators from Small Pilot Data</a></div>
-            <div class="pub-authors">{Eun Cheol Choi*, <strong>Youngrae Kim*</strong>, Prabhu Pugalenthi*, Hong-En Chen*, Bo-Ruei Huang*}</div>
-            <div class="pub-venue">Pluralistic Alignment Workshop at <strong>ICML 2026</strong></div>
-            <div class="pub-links"><a class="pub-link" href="https://openreview.net/attachment?id=4xZMb5uSxD&name=pdf" target="_blank">PDF</a></div>
-          </div>
-        </div>
-
-        <!-- ── 2025 ── -->
-        <div class="pub-year-label hidden">2025</div>
-
-        <div class="pub-item hidden" data-cat="all" data-year="2025" data-type="conference">
-          <div class="pub-thumb">
-            <img src="./assets/img/fata.png" alt="FATA">
-            <span class="pub-badge b-wacv">WACV 2025</span>
-          </div>
-          <div class="pub-body">
-            <div class="pub-title"><a href="https://arxiv.org/pdf/2410.14178">Feature Augmentation based Test-Time Adaptation</a></div>
-            <div class="pub-authors">{Yeonggeol Cho*, <strong>Youngrae Kim*</strong>}, Junho Yoon, Seunghoon Hong, Dongman Lee</div>
-            <div class="pub-venue">IEEE/CVF Winter Conference on Applications of Computer Vision <strong>(WACV) 2025</strong></div>
-            <div class="pub-links"><a class="pub-link" href="https://arxiv.org/pdf/2410.14178" target="_blank">PDF</a></div>
-          </div>
-        </div>
-
-        <!-- ── 2024 ── -->
-        <div class="pub-year-label hidden">2024</div>
-
-        <div class="pub-item" data-cat="selected" data-year="2024" data-type="conference">
-          <div class="pub-thumb">
-            <img src="./assets/img/devt.png" alt="DEVIAS">
-            <span class="pub-badge b-oral">ECCV 2024 Oral</span>
-          </div>
-          <div class="pub-body">
-            <div class="pub-title"><a href="https://arxiv.org/abs/2312.00826">DEVIAS: Learning Disentangled Video Representations of Action and Scene</a></div>
-            <div class="pub-authors"><strong>Youngrae Kim*</strong>, Kyungho Bae*, Geo Ahn*, Jinwoo Choi</div>
-            <div class="pub-venue">European Conference on Computer Vision <strong>(ECCV) 2024</strong> <span class="oral-badge">★ Oral · 2.3%</span></div>
-            <div class="pub-links">
-              <a class="pub-link" href="https://arxiv.org/abs/2312.00826" target="_blank">PDF</a>
-              <a class="pub-link" href="https://github.com/KHU-VLL/DEVIAS" target="_blank">Code</a>
-              <a class="pub-link" href="https://khu-vll.github.io/DEVIAS/" target="_blank">Project</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="pub-item hidden" data-cat="all" data-year="2024" data-type="conference">
-          <div class="pub-thumb">
-            <img src="./assets/img/metaweather.png" alt="MetaWeather">
-            <span class="pub-badge b-eccv">ECCV 2024</span>
-          </div>
-          <div class="pub-body">
-            <div class="pub-title"><a href="https://arxiv.org/pdf/2308.14334.pdf">MetaWeather: Few-Shot Weather-Degraded Image Restoration</a></div>
-            <div class="pub-authors"><strong>Youngrae Kim*</strong>, Yeonggeol Cho*, Thanh-Tung Nguyen, Seunghoon Hong, Dongman Lee</div>
-            <div class="pub-venue">European Conference on Computer Vision <strong>(ECCV) 2024</strong></div>
-            <div class="pub-links">
-              <a class="pub-link" href="https://arxiv.org/pdf/2308.14334.pdf" target="_blank">PDF</a>
-              <a class="pub-link" href="https://github.com/RangeWING/MetaWeather" target="_blank">Code</a>
-              <a class="pub-link" href="https://rangewing.github.io/MetaWeather/index.html" target="_blank">Project</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="pub-item hidden" data-cat="all" data-year="2024" data-type="workshop">
-          <div class="pub-thumb">
-            <img src="./assets/img/testtime.png" alt="BESTTA">
-            <span class="pub-badge b-eccv">ECCVW 2024</span>
-          </div>
-          <div class="pub-body">
-            <div class="pub-title"><a href="https://arxiv.org/pdf/2311.18270.pdf">Beyond Entropy: Style Transfer Guided Single Image Continual Test-Time Adaptation</a></div>
-            <div class="pub-authors">{Yeonggeol Cho*, <strong>Youngrae Kim*</strong>}, Dongman Lee</div>
-            <div class="pub-venue">Workshop on Vision-Centric Autonomous Driving at <strong>ECCV 2024</strong></div>
-            <div class="pub-links"><a class="pub-link" href="https://arxiv.org/pdf/2311.18270.pdf" target="_blank">PDF</a></div>
-          </div>
-        </div>
-
-        <!-- ── 2023 ── -->
-        <div class="pub-year-label hidden">2023</div>
-
-        <div class="pub-item hidden" data-cat="all" data-year="2023" data-type="conference">
-          <div class="pub-thumb">
-            <img src="./assets/img/ervsr.png" alt="ERVSR">
-            <span class="pub-badge b-wacv">WACV 2023</span>
-          </div>
-          <div class="pub-body">
-            <div class="pub-title"><a href="https://openaccess.thecvf.com/content/WACV2023/papers/Kim_Efficient_Reference-Based_Video_Super-Resolution_ERVSR_Single_Reference_Image_Is_All_WACV_2023_paper.pdf">Efficient Reference-based Video Super-Resolution (ERVSR): Single Reference Image Is All You Need</a></div>
-            <div class="pub-authors"><strong>Youngrae Kim*</strong>, Jinsu Lim*, Hoonhee Cho*, Minji Lee*, Dongman Lee, Kuk-Jin Yoon, Ho-Jin Choi</div>
-            <div class="pub-venue">IEEE/CVF Winter Conference on Applications of Computer Vision <strong>(WACV) 2023</strong> <span class="oral-badge">★ Oral</span></div>
-            <div class="pub-links">
-              <a class="pub-link" href="https://openaccess.thecvf.com/content/WACV2023/papers/Kim_Efficient_Reference-Based_Video_Super-Resolution_ERVSR_Single_Reference_Image_Is_All_WACV_2023_paper.pdf" target="_blank">PDF</a>
-              <a class="pub-link" href="https://openaccess.thecvf.com/content/WACV2023/supplemental/Kim_Efficient_Reference-Based_Video_WACV_2023_supplemental.pdf" target="_blank">Supp</a>
-              <a class="pub-link" href="https://github.com/haewonc/ERVSR" target="_blank">Code</a>
-              <a class="pub-link" href="https://youtu.be/om2bZls9y2s" target="_blank">Talk</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── 2021 ── -->
-        <div class="pub-year-label hidden">2021</div>
-
-        <div class="pub-item hidden" data-cat="all" data-year="2021" data-type="conference">
-          <div class="pub-thumb">
-            <img src="./assets/img/zone.png" alt="Zone-Agnostic">
-            <span class="pub-badge b-journal">Journal</span>
-          </div>
-          <div class="pub-body">
-            <div class="pub-title"><a href="https://www.mdpi.com/2079-9292/10/21/2653">Zone-Agnostic Greedy Taxi Dispatch Algorithm Based on Contextual Matching Matrix for Efficient Maximization of Revenue and Profit</a></div>
-            <div class="pub-authors"><strong>Youngrae Kim</strong>, Young Yoon</div>
-            <div class="pub-venue"><em>Electronics</em>, 2021</div>
-            <div class="pub-links"><a class="pub-link" href="https://www.mdpi.com/2079-9292/10/21/2653" target="_blank">PDF</a></div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ACADEMIC SERVICES ──────────── -->
-    <section id="services">
-      <div class="section-title">Academic Services</div>
-      <div class="services-cols">
-        <div>
-          <div class="services-group-title">Conference Reviewer</div>
-          <ul class="services-list">
-            <li>CVPR 2024, 2025, 2026</li>
-            <li>ECCV 2026</li>
-            <li>NeurIPS 2026</li>
-            <li>AAAI 2025, 2026</li>
-            <li>WACV 2025</li>
-            <li>BMVC 2026</li>
-            <li>IEEE TCSVT</li>
-          </ul>
-        </div>
-        <div>
-          <div class="services-group-title">Invited Talk</div>
-          <ul class="services-list">
-            <li>
-              "Toward Infinite Video Generation"<br>
-              <span style="color:var(--muted);font-size:0.8rem;">eBay · May 2026</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- TEACHING ────────────────────── -->
-    <section id="teaching">
-      <div class="section-title">Teaching</div>
-      <ul class="teaching-list">
-        <li>
-          <span>Teaching Assistant &middot; CS206 Data Structure, KAIST</span>
-          <span class="teaching-term">Fall 2022</span>
-        </li>
-        <li>
-          <span>Teaching Assistant &middot; CS330 Operating System, KAIST</span>
-          <span class="teaching-term">Spring 2022</span>
-        </li>
+  <!-- TALKS & SERVICE -->
+  <section class="sec two" id="service">
+    <div>
+      <h2>Invited talks</h2>
+      <ul class="rows">
+        <li><b>From Noise to Pixels: How Image and Video Generation Work</b><span class="when">Dec 2026</span><span class="sub">EE 669, USC, hosted by Prof. C.-C. Jay Kuo</span></li>
+        <li><b>Toward Infinite Video Generation</b><span class="when">May 2026</span><span class="sub">eBay, hosted by Ashirbad Mishra</span></li>
       </ul>
-    </section>
-
-    <section style="margin-top: 32px; margin-bottom: -24px; text-align: center;">
-      <a href="https://flagcounter.me/details/hBH" target="_blank">
-        <img src="https://flagcounter.me/hBH/" alt="Flag Counter" style="height:90px;">
-      </a>
-    </section>
-
-  </main>
+    </div>
+    <div>
+      <h2>Academic service</h2>
+      <ul class="rows">
+        <li><b>Conference reviewer</b><span class="sub">CVPR 2024–2027, AAAI 2025–2026, NeurIPS 2026, ECCV 2026, BMVC 2026, WACV 2025</span></li>
+        <li><b>Journal reviewer</b><span class="sub">IEEE TCSVT</span></li>
+      </ul>
+    </div>
+  </section>
+<footer>
+  <span>Youngrae Kim, updated December 2026</span>
+  <a href="https://flagcounter.me/details/hBH"><img src="https://flagcounter.me/hBH/" alt="Visitor counter by country" loading="lazy"></a>
+</footer>
+</main>
 </div>
 
-<footer class="footer">
-  <span>Youngrae Kim &middot; Updated September 2026</span>
-</footer>
-
 <script>
-  document.querySelectorAll('#pub-list .pub-item').forEach((item, i) => {
-    item.dataset.origIndex = i;
-  });
+{
+  const $ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  function sortPubsByYear(year, isAll) {
-    const list = document.getElementById('pub-list');
-    const items = [...list.querySelectorAll(`.pub-item[data-year="${year}"]`)];
-    items.sort((a, b) => parseInt(a.dataset.origIndex) - parseInt(b.dataset.origIndex));
-    const label = [...list.children].find(el =>
-      el.classList.contains('pub-year-label') && el.textContent.trim() === year
-    );
-    let ref = label;
-    items.forEach(item => { ref.after(item); ref = item; });
+  /* Hashtag filter: every [data-tag] button on the page shares one state */
+  const setTag = tag => {
+    $('.pub').forEach(p => { p.hidden = !!tag && !p.dataset.tags.split(' ').includes(tag); });
+    $('.year').forEach(y => { y.hidden = !$('.pub', y).some(p => !p.hidden); });
+    $('.filter button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tag === tag));
+    $('.tags button').forEach(b => b.classList.toggle('on', b.dataset.tag === tag));
+  };
+  let current = '';
+  $('[data-tag]').forEach(b => b.addEventListener('click', () => {
+    const inBar = !!b.closest('.filter');
+    current = b.dataset.tag === current ? '' : b.dataset.tag;
+    setTag(current);
+    if (!inBar) document.getElementById('publications').scrollIntoView();
+  }));
+
+  /* Previews play only while on screen, and stay still for visitors who ask for reduced motion */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const watch = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .35 });
+    $('video.motion').forEach(v => watch.observe(v));
   }
 
-  function filterPubs(btn, cat) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const isAll = cat === 'all';
-    document.querySelectorAll('#pub-list .pub-item').forEach(item => {
-      item.classList.toggle('hidden', !isAll && item.dataset.cat !== 'selected');
-    });
-    document.querySelectorAll('#pub-list .pub-year-label').forEach(label => {
-      label.classList.toggle('hidden', !isAll);
-    });
-    ['2026','2025','2024','2023','2021'].forEach(y => sortPubsByYear(y, isAll));
-  }
+  /* News: drop the bottom fade once the list is scrolled to its end */
+  const news = document.getElementById('news-list');
+  const atEnd = () => news.parentElement.classList.toggle('end', news.scrollTop + news.clientHeight >= news.scrollHeight - 4);
+  news.addEventListener('scroll', atEnd, { passive: true });
+  atEnd();
+}
 </script>
-
 </body>
 </html>
