@@ -54,6 +54,8 @@
     .side ul { margin-top: 12px; font-size: 15px; line-height: 1.75; }
     .side li span { color: var(--soft); }
     .usc { color: light-dark(#9e1b32, #f27a8a); font-weight: 650; }
+    /* plain inline box, so the logo never wraps apart from the name */
+    .usc-logo { padding: 3px 0 3px 16px; margin: 0 1px 0 4px; background: url("./assets/img/logos/usc-shield.webp") center / auto 20px no-repeat; }
     /* the Google word, letter by letter */
     .g { font-weight: 600; }
     .g i { font-style: normal; }
@@ -119,13 +121,14 @@
     .venue { margin-top: 2px; font-size: 14.5px; line-height: 1.6; }
     .venue span { color: var(--soft); }
     .venue .oral { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 3px; background: var(--oral); color: #fff; font-size: 14px; line-height: 23px; font-weight: 680; }
+    .venue .at { display: inline-block; margin-left: 6px; padding: 0 9px; border: 1px solid color-mix(in srgb, var(--soft) 45%, transparent); border-radius: 3px; background: light-dark(#ffffff, #16181c); color: var(--ink); font-size: 14px; line-height: 22px; font-weight: 600; }
+    .venue .at .g { font-weight: 700; }
     .rq { width: fit-content; margin-bottom: 7px; padding: 3px 11px; border-radius: 6px; background: light-dark(#e6eef8, #1f2c3d); font-size: 15px; line-height: 1.45; font-weight: 550; }
     .rq b { margin-right: 4px; color: var(--link); font-weight: 700; }
     .links { display: flex; flex-wrap: wrap; gap: 0 13px; margin-top: 5px; font-size: 14.5px; }
     .pub .tags { margin-top: 8px; }
-    .pub.hi .tags button:not(.on):not(:hover), .pub.hi .venue span:not(.oral) { color: light-dark(#5a5a4c, #b3ae9c); }
+    .pub.hi .tags button:not(.on):not(:hover), .pub.hi .venue span:not(.oral, .at) { color: light-dark(#5a5a4c, #b3ae9c); }
     .pub.hi .rq { background: light-dark(#ffffff, #3d3722); }
-    .soon .thumb { display: grid; place-items: center; aspect-ratio: 16 / 5; background: var(--fill); color: var(--soft); }
 
     /* ── Talks and reviewing ── */
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 52px; }
@@ -189,7 +192,7 @@
     <div>
       <h1>Youngrae Kim</h1>
       <p class="bio">
-        I am a third-year Ph.D. student in Computer Engineering at the <a class="usc" href="https://www.usc.edu/">University of Southern California (USC)</a>,
+        I am a third-year Ph.D. student in Computer Engineering at the <a class="usc" href="https://www.usc.edu/">University of Southern California (USC<span class="usc-logo"></span>)</a>,
         advised by <a href="https://mcl.usc.edu/people/cckuo/">Prof. C.-C. Jay Kuo</a> and
         <a href="https://viterbi.usc.edu/directory/faculty/beerel/peter">Prof. Peter A. Beerel</a>.
         Since May 2026 I have also been a Student Researcher at <a class="g" href="https://beam.google/"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></a>, hosted by
@@ -202,7 +205,7 @@
         <ul class="interests">
           <li>
             <strong>Video Generation, World Models, &amp; 3D Vision:</strong> efficient visual memory for temporal and geometric consistency
-            <p class="tags"><button type="button" data-tag="VideoGeneration">#VideoGeneration</button><button type="button" data-tag="LongContext">#LongContext</button></p>
+            <p class="tags"><button type="button" data-tag="VideoGeneration">#VideoGeneration</button><button type="button" data-tag="3DVision">#3DVision</button><button type="button" data-tag="LongContext">#LongContext</button></p>
           </li>
           <li>
             <strong>Multimodal Video Understanding:</strong> temporal reasoning and agentic memory for streaming video
@@ -228,7 +231,8 @@
     <h2>News</h2>
     <div class="newsbox">
     <ul class="news" id="news-list" tabindex="0" aria-label="News, scrollable list">
-      <li><time datetime="2026-12">Dec 2026</time><span>Gave an invited talk, “From Noise to Pixels: How Image and Video Generation Work”, in EE 669 at <b>USC</b>.</span></li>
+      <li><time datetime="2026-12">Dec 2026</time><span>Released <a href="https://scoutnvs.github.io/">ScoutNVS</a>, our work at <b class="g"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></b> on real-time view synthesis from long videos.</span></li>
+      <li><time datetime="2026-12">Dec 2026</time><span>Gave an invited talk, “From Noise to Pixels: How Image and Video Generation Work”, in EE 669 at USC.</span></li>
       <li><time datetime="2026-12">Dec 2026</time><span><a href="https://arxiv.org/abs/2612.14514">DipMem</a>, on hour-scale narrative video generation, is on arXiv.</span></li>
       <li><time datetime="2026-09">Sep 2026</time><span><a href="https://arxiv.org/abs/2605.26104">EVIDENT</a> accepted to <b>NeurIPS 2026</b>.</span></li>
       <li><time datetime="2026-08">Aug 2026</time><span><a href="https://arxiv.org/abs/2605.27786">LoRP</a> accepted to <b>EMNLP 2026</b>.</span></li>
@@ -237,7 +241,7 @@
       <li><time datetime="2026-05">May 2026</time><span>Joined <b class="g"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></b> as a Student Researcher.</span></li>
       <li><time datetime="2026-05">May 2026</time><span>Gave an invited talk, “Toward Infinite Video Generation”, at <b>eBay</b>.</span></li>
       <li><time datetime="2026-05">May 2026</time><span><a href="https://arxiv.org/abs/2605.26104">EVIDENT</a> preprint released.</span></li>
-      <li><time datetime="2026-04">Apr 2026</time><span>Rethinking Layer Redundancy and <a href="https://openreview.net/attachment?id=4xZMb5uSxD&amp;name=pdf">Beyond the Mean</a> accepted to <b>ICML 2026 workshops</b>.</span></li>
+      <li><time datetime="2026-04">Apr 2026</time><span><a href="https://arxiv.org/abs/2604.24938v2">Rethinking Layer Redundancy</a> and <a href="https://openreview.net/attachment?id=4xZMb5uSxD&amp;name=pdf">Beyond the Mean</a> accepted to <b>ICML 2026 workshops</b>.</span></li>
       <li><time datetime="2026-03">Mar 2026</time><span><a href="https://arxiv.org/abs/2603.25733">SlotVTG</a> accepted to a <b>CVPR 2026 workshop</b>.</span></li>
       <li><time datetime="2026-02">Feb 2026</time><span>Received the <b>Outstanding Poster Presentation Award</b> at IPIU 2026.</span></li>
       <li><time datetime="2026-02">Feb 2026</time><span><a href="https://arxiv.org/abs/2603.12513">MemRoPE</a> preprint released.</span></li>
@@ -258,23 +262,29 @@
       <div class="filter" role="group" aria-label="Filter papers by topic">
         <button type="button" data-tag="" aria-pressed="true">All</button>
         <button type="button" data-tag="VideoGeneration" aria-pressed="false">#VideoGeneration <small>2</small></button>
-        <button type="button" data-tag="LongContext" aria-pressed="false">#LongContext <small>2</small></button>
+        <button type="button" data-tag="3DVision" aria-pressed="false">#3DVision <small>1</small></button>
+        <button type="button" data-tag="LongContext" aria-pressed="false">#LongContext <small>3</small></button>
         <button type="button" data-tag="VideoUnderstanding" aria-pressed="false">#VideoUnderstanding <small>3</small></button>
         <button type="button" data-tag="MultimodalLLM" aria-pressed="false">#MultimodalLLM <small>2</small></button>
         <button type="button" data-tag="Robustness" aria-pressed="false">#Robustness <small>7</small></button>
         <button type="button" data-tag="TestTimeAdaptation" aria-pressed="false">#TestTimeAdaptation <small>2</small></button>
         <button type="button" data-tag="Restoration" aria-pressed="false">#Restoration <small>2</small></button>
         <button type="button" data-tag="LLM" aria-pressed="false">#LLM <small>3</small></button>
-        <button type="button" data-tag="EfficientAI" aria-pressed="false">#EfficientAI <small>4</small></button>
+        <button type="button" data-tag="EfficientAI" aria-pressed="false">#EfficientAI <small>5</small></button>
         <button type="button" data-tag="Optimization" aria-pressed="false">#Optimization <small>1</small></button>
       </div>
       <p class="key"><span><i></i>Highlighted</span><span>* Equal contribution</span></p>
       <section class="year" aria-label="2026">
         <h3>2026</h3>
-        <article class="pub soon" data-tags="">
-          <div class="thumb"><span>Coming soon</span></div>
+        <article class="pub hi" data-tags="3DVision LongContext EfficientAI">
+          <div class="thumb"><video class="motion" muted loop playsinline preload="none" poster="./assets/img/thumb/scoutnvs.webp" src="./assets/video/scoutnvs.mp4" width="960" height="540" aria-label="Short looping preview of ScoutNVS"></video></div>
           <div class="body">
-            <h4>ScoutNVS</h4>
+            <p class="rq"><b>Question:</b><span>Where in a long video should a model look to render a new view?</span></p>
+            <h4><a href="https://scoutnvs.github.io/">ScoutNVS: Learning Where to Look for Long-Context Real-Time View Synthesis</a></h4>
+            <p class="authors"><strong>Youngrae Kim*</strong>, Srinivas Kaza*, Stephen Lombardi, Tiancheng Sun, Kathryn Heal, C.-C. Jay Kuo, Peter A. Beerel, Xuan Luo</p>
+            <p class="venue"><b>Preprint</b> <span>December 2026</span> <span class="at">Work done at <b class="g"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></b></span></p>
+            <p class="links"><a href="https://scoutnvs.github.io/">Project</a></p>
+            <p class="tags"><button type="button" data-tag="3DVision">#3DVision</button><button type="button" data-tag="LongContext">#LongContext</button><button type="button" data-tag="EfficientAI">#EfficientAI</button></p>
           </div>
         </article>
         <article class="pub" data-tags="VideoGeneration LongContext">
@@ -335,9 +345,10 @@
           <div class="thumb"><img src="./assets/img/thumb/rethinking-layer-redundancy.webp" alt="Figure from Rethinking Layer Redundancy in Large Language Models" loading="lazy"></div>
           <div class="body">
             <p class="rq"><b>Question:</b><span>What makes a layer safe to prune: the search, or the objective?</span></p>
-            <h4>Rethinking Layer Redundancy in Large Language Models: Calibration Objectives and Search for Depth Pruning</h4>
+            <h4><a href="https://arxiv.org/abs/2604.24938v2">Rethinking Layer Redundancy in Large Language Models: Calibration Objectives and Search for Depth Pruning</a></h4>
             <p class="authors"><span class="br">{</span>Minkyu Kim*, Vincent-Daniel Yun*, <strong>Youngrae Kim*</strong>, YoungJin Heo*, Suin Cho*, Seong-hun Kim*, Woosang Lim*, Gaeul Kwon*<span class="br">}</span></p>
             <p class="venue"><b>ICML 2026 Workshop</b> <span>Resource-Adaptive Foundation Model Inference</span></p>
+            <p class="links"><a href="https://arxiv.org/abs/2604.24938v2">Paper</a></p>
             <p class="tags"><button type="button" data-tag="LLM">#LLM</button><button type="button" data-tag="EfficientAI">#EfficientAI</button></p>
           </div>
         </article>
