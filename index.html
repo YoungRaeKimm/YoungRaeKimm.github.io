@@ -121,7 +121,8 @@
     .venue { margin-top: 2px; font-size: 14.5px; line-height: 1.6; }
     .venue span { color: var(--soft); }
     .venue .oral { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 3px; background: var(--oral); color: #fff; font-size: 14px; line-height: 23px; font-weight: 680; }
-    .venue .at { display: inline-block; margin-left: 6px; padding: 0 9px; border: 1px solid color-mix(in srgb, var(--soft) 45%, transparent); border-radius: 3px; background: light-dark(#ffffff, #16181c); color: var(--ink); font-size: 14px; line-height: 22px; font-weight: 600; }
+    .venue :has(+ .at) { margin-right: 6px; }
+    .venue .at { display: inline-block; padding: 0 9px; border: 1px solid color-mix(in srgb, var(--soft) 45%, transparent); border-radius: 3px; background: light-dark(#ffffff, #16181c); color: var(--ink); font-size: 14px; line-height: 22px; font-weight: 600; }
     .venue .at .g { font-weight: 700; }
     .rq { width: fit-content; margin-bottom: 7px; padding: 3px 11px; border-radius: 6px; background: light-dark(#e6eef8, #1f2c3d); font-size: 15px; line-height: 1.45; font-weight: 550; }
     .rq b { margin-right: 4px; color: var(--link); font-weight: 700; }
@@ -231,12 +232,12 @@
     <h2>News</h2>
     <div class="newsbox">
     <ul class="news" id="news-list" tabindex="0" aria-label="News, scrollable list">
-      <li><time datetime="2026-12">Dec 2026</time><span>Released <a href="https://scoutnvs.github.io/">ScoutNVS</a>, our work at <b class="g"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></b> on real-time view synthesis from long videos.</span></li>
+      <li><time datetime="2026-12">Dec 2026</time><span>Released <a href="https://arxiv.org/abs/2612.49472">ScoutNVS</a>, our work at <b class="g"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></b> on real-time view synthesis from long videos.</span></li>
       <li><time datetime="2026-12">Dec 2026</time><span>Gave an invited talk, “From Noise to Pixels: How Image and Video Generation Work”, in EE 669 at USC.</span></li>
       <li><time datetime="2026-12">Dec 2026</time><span><a href="https://arxiv.org/abs/2612.14514">DipMem</a>, on hour-scale narrative video generation, is on arXiv.</span></li>
       <li><time datetime="2026-09">Sep 2026</time><span><a href="https://arxiv.org/abs/2605.26104">EVIDENT</a> accepted to <b>NeurIPS 2026</b>.</span></li>
       <li><time datetime="2026-08">Aug 2026</time><span><a href="https://arxiv.org/abs/2605.27786">LoRP</a> accepted to <b>EMNLP 2026</b>.</span></li>
-      <li><time datetime="2026-07">Jul 2026</time><span>Perturbation-Aware Training accepted to <b>ICCAD 2026</b>.</span></li>
+      <li><time datetime="2026-07">Jul 2026</time><span>Robust Large-Scale Analog MAC accepted to <b>ICCAD 2026</b>.</span></li>
       <li><time datetime="2026-06">Jun 2026</time><span><a href="https://arxiv.org/abs/2603.12513">MemRoPE</a> accepted to <b>ECCV 2026</b>.</span></li>
       <li><time datetime="2026-05">May 2026</time><span>Joined <b class="g"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></b> as a Student Researcher.</span></li>
       <li><time datetime="2026-05">May 2026</time><span>Gave an invited talk, “Toward Infinite Video Generation”, at <b>eBay</b>.</span></li>
@@ -245,7 +246,7 @@
       <li><time datetime="2026-03">Mar 2026</time><span><a href="https://arxiv.org/abs/2603.25733">SlotVTG</a> accepted to a <b>CVPR 2026 workshop</b>.</span></li>
       <li><time datetime="2026-02">Feb 2026</time><span>Received the <b>Outstanding Poster Presentation Award</b> at IPIU 2026.</span></li>
       <li><time datetime="2026-02">Feb 2026</time><span><a href="https://arxiv.org/abs/2603.12513">MemRoPE</a> preprint released.</span></li>
-      <li><time datetime="2025-12">Dec 2025</time><span>Perturbation-Aware Training preprint released.</span></li>
+      <li><time datetime="2025-12">Dec 2025</time><span>Robust Large-Scale Analog MAC preprint released.</span></li>
       <li><time datetime="2024-10">Oct 2024</time><span><a href="https://arxiv.org/abs/2410.14178">FATA</a> accepted to <b>WACV 2025</b>.</span></li>
       <li><time datetime="2024-08">Aug 2024</time><span>Started my Ph.D. at <b>USC</b>.</span></li>
       <li><time datetime="2024-08">Aug 2024</time><span><a href="https://arxiv.org/abs/2311.18270">BESTTA</a> accepted to an <b>ECCV 2024 workshop</b>.</span></li>
@@ -280,10 +281,10 @@
           <div class="thumb"><video class="motion" muted loop playsinline preload="none" poster="./assets/img/thumb/scoutnvs.webp" src="./assets/video/scoutnvs.mp4" width="960" height="540" aria-label="Short looping preview of ScoutNVS"></video></div>
           <div class="body">
             <p class="rq"><b>Question:</b><span>Where in a long video should a model look to render a new view?</span></p>
-            <h4><a href="https://scoutnvs.github.io/">ScoutNVS: Learning Where to Look for Long-Context Real-Time View Synthesis</a></h4>
+            <h4><a href="https://arxiv.org/abs/2612.49472">ScoutNVS: Learning Where to Look for Long-Context Real-Time View Synthesis</a></h4>
             <p class="authors"><strong>Youngrae Kim*</strong>, Srinivas Kaza*, Stephen Lombardi, Tiancheng Sun, Kathryn Heal, C.-C. Jay Kuo, Peter A. Beerel, Xuan Luo</p>
-            <p class="venue"><b>Preprint</b> <span>December 2026</span> <span class="at">Work done at <b class="g"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></b></span></p>
-            <p class="links"><a href="https://scoutnvs.github.io/">Project</a></p>
+            <p class="venue"><b>Preprint</b> <span>arXiv, December 2026</span> <span class="at">Work done at <b class="g"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></b></span></p>
+            <p class="links"><a href="https://arxiv.org/abs/2612.49472">Paper</a><a href="https://scoutnvs.github.io/">Project</a></p>
             <p class="tags"><button type="button" data-tag="3DVision">#3DVision</button><button type="button" data-tag="LongContext">#LongContext</button><button type="button" data-tag="EfficientAI">#EfficientAI</button></p>
           </div>
         </article>
@@ -321,10 +322,10 @@
           </div>
         </article>
         <article class="pub" data-tags="EfficientAI Robustness">
-          <div class="thumb"><img src="./assets/img/thumb/perturbation-aware.webp" alt="Figure from Perturbation-Aware Training and Hardware Chopping for Robust Analog Neural Network Accelerators" loading="lazy"></div>
+          <div class="thumb"><img src="./assets/img/thumb/perturbation-aware.webp" alt="Figure from Algorithm-Hardware Co-Design of a Robust Large-Scale Analog MAC for Neural Network Acceleration using Single-Cut Chopping" loading="lazy"></div>
           <div class="body">
             <p class="rq"><b>Question:</b><span>Can a network stay accurate on noisy analog hardware?</span></p>
-            <h4>Perturbation-Aware Training and Hardware Chopping for Robust Analog Neural Network Accelerators</h4>
+            <h4>Algorithm-Hardware Co-Design of a Robust Large-Scale Analog MAC for Neural Network Acceleration using Single-Cut Chopping</h4>
             <p class="authors"><span class="br">{</span>Maysara Hamada*, <strong>Youngrae Kim*</strong><span class="br">}</span>, Sreetama Sarkar, Chee-An Yu, Jake Hyun, Huixuan Yin, Hsiang-Chun Cheng, Jian Meng, Yifan He, Jae-sun Seo, C.-C. Jay Kuo, Peter A. Beerel, Chen Shuo-Wei</p>
             <p class="venue"><b>ICCAD 2026</b></p>
             <p class="tags"><button type="button" data-tag="EfficientAI">#EfficientAI</button><button type="button" data-tag="Robustness">#Robustness</button></p>
